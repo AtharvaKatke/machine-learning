@@ -1,0 +1,60 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.model_selection import train_test_split
+
+# Load sample dataset (or replace with your CSV file)
+# Generating synthetic dataset
+np.random.seed(0)
+XXX = 2.5 * np.random.randn(100) + 1.5
+YYY = 0.9 * XXX + np.random.randn(100) * 0.5
+data = pd.DataFrame({'XXX': XXX, 'YYY': YYY})
+
+# Visualize data
+sns.set(style="whitegrid")
+plt.figure(figsize=(8, 6))
+sns.scatterplot(x='XXX', y='YYY', data=data)
+plt.title("Scatter plot of XXX vs YYY")
+plt.xlabel("XXX")
+plt.ylabel("YYY")
+plt.show()
+
+# Correlation
+print("Correlation matrix:\n", data.corr())
+
+# Split the data
+X = data[['XXX']]
+y = data['YYY']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Fit linear regression model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predictions
+y_pred = model.predict(X_test)
+
+# Evaluation
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+print(f"Mean Squared Error: {mse:.4f}")
+print(f"R² Score: {r2:.4f}")
+
+# Regression line visualization
+plt.figure(figsize=(8, 6))
+sns.scatterplot(x='XXX', y='YYY', data=data, label='Data')
+plt.plot(X_test, y_pred, color='red', label='Regression Line')
+plt.title("Linear Regression Fit")
+plt.xlabel("XXX")
+plt.ylabel("YYY")
+plt.legend()
+plt.show()
+
+# Predict on new data
+new_data = pd.DataFrame({'XXX': [2.0, 3.5, 5.0]})
+new_predictions = model.predict(new_data)
+print("Predictions for new data:")
+print(pd.DataFrame({'XXX': new_data['XXX'], 'Predicted YYY': new_predictions}))
